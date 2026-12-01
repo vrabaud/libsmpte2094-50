@@ -31,7 +31,9 @@ cargo fmt --manifest-path rust_lib/Cargo.toml -- --unstable-features
 
 ## Release instructions
 
-1. (Optional) Upgrade dependencies in `rust_lib/Cargo.toml` (requires `cargo install cargo-edit`):
+Run the `cargo` commands below from the repository root (or `cd rust_lib` and omit `--manifest-path rust_lib/Cargo.toml`).
+
+1. (Optional) Upgrade dependencies in `rust_lib/Cargo.toml`. As a one-time setup, install `cargo-edit` with `cargo install cargo-edit --locked` (avoid `apt-get install cargo-edit`, which may install an outdated version without HTTPS support), then run:
 
    ```sh
    cargo upgrade --incompatible --manifest-path rust_lib/Cargo.toml
@@ -46,3 +48,9 @@ cargo fmt --manifest-path rust_lib/Cargo.toml -- --unstable-features
    ```sh
    cargo publish --manifest-path rust_lib/Cargo.toml
    ```
+
+> **Note:** If `cargo publish` fails with `The path "refs/heads/.invalid" to a symbolic reference within a ref file is invalid`, Cargo does not yet support Git's `reftable` ref format ([cargo#15184](https://github.com/rust-lang/cargo/issues/15184)). Convert your local repository first with:
+>
+> ```sh
+> git refs migrate --ref-format=files
+> ```
