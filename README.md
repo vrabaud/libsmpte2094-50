@@ -31,14 +31,18 @@ cargo fmt --manifest-path rust_lib/Cargo.toml -- --unstable-features
 
 ## Release instructions
 
-Update the version in rust_lib/Cargo.toml.
+1. (Optional) Upgrade dependencies in `rust_lib/Cargo.toml` (requires `cargo install cargo-edit`):
 
-Create a git tag on GitHub.
+   ```sh
+   cargo upgrade --incompatible --manifest-path rust_lib/Cargo.toml
+   ```
 
-Be an owner on https://crates.io/crates/libsmpte2094-50 and launch:
+2. Bump `version` in `rust_lib/Cargo.toml`, commit the changes, verify tests and packaging pass (`cargo publish --dry-run --manifest-path rust_lib/Cargo.toml`), and merge the PR to `main`.
 
-```sh
-cargo upgrade --incompatible
-cargo publish
-```
+3. Create a git tag / release on GitHub from the merged commit.
 
+4. Ensure you are an owner on <https://crates.io/crates/libsmpte2094-50>, authenticated with `cargo login`, and checked out on the tagged commit, then publish:
+
+   ```sh
+   cargo publish --manifest-path rust_lib/Cargo.toml
+   ```
