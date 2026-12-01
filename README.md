@@ -31,9 +31,14 @@ cargo fmt --manifest-path rust_lib/Cargo.toml -- --unstable-features
 
 ## Release instructions
 
-Before doing a gitag and release, you need to upgrade the Cargo.toml:
+Update the version in rust_lib/Cargo.toml.
+
+Create a git tag on GitHub.
+
+Be an owner on https://crates.io/crates/libsmpte2094-50 and launch:
 
 ```sh
 cargo upgrade --incompatible
 cargo publish
 ```
+
